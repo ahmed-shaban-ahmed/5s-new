@@ -805,6 +805,7 @@ dialog::backdrop{background:rgba(30,24,6,.72)}
   .topbar-in{min-height:36px}
   .tb-end{gap:10px}
   .tb-end .tb-item span{display:none}
+  .tb-lang span{display:inline!important}
   .hdr{min-height:70px}
   .brand img{height:50px}
   .g2,.g3,.g4,.g5,.grid.g3.sec-grid{grid-template-columns:1fr}
@@ -872,3 +873,8 @@ dialog::backdrop{background:rgba(30,24,6,.72)}
 .map-ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;transition:.2s}
 .map-pin:hover .map-ring,.map-pin.is-on .map-ring{border-color:var(--gold);box-shadow:0 0 0 6px rgba(233,188,51,.35)}
 .map-lbl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px}
+
+/* disabled language item (English version not available yet) */
+.tb-lang.is-disabled,.m-meta .is-disabled{cursor:default;pointer-events:none}
+.tb-lang.is-disabled:hover,.m-meta .is-disabled:hover{color:inherit}
+.m-meta .is-disabled{display:flex;align-items:center;gap:8px}
