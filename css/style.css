@@ -1098,8 +1098,26 @@ dialog::backdrop{background:rgba(30,24,6,.72)}
 }
 
 /* ---------- HOME: phones — hide the section-jump controls (arrows + dots) under sections 1 and 2; the tab controls under «حلولنا» stay ---------- */
-@media (max-width:767px){
-  .hm-ctrl-sec{display:none}
-  .hm-sec-1 .hm-body{padding-bottom:28px}
-  .hm-sec-2 .hm-body{padding-bottom:32px}
+
+/* ---------- HOME: hero 3-slide carousel ---------- */
+.hero-slides{display:grid;overflow:hidden}
+.hero-slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transform:translateX(0);transition:opacity .55s ease,transform .55s ease,visibility 0s linear .55s;pointer-events:none}
+.hero-slide.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s;pointer-events:auto;z-index:1}
+.hero-slide.is-on.from-next{animation:hs-in-next .55s ease both}
+.hero-slide.is-on.from-prev{animation:hs-in-prev .55s ease both}
+.hero-slide.is-leaving{visibility:visible;animation:hs-out .55s ease both}
+/* RTL: the next slide enters from the left */
+@keyframes hs-in-next{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes hs-in-prev{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes hs-out{from{opacity:1}to{opacity:0}}
+.hero-slides .hm-h1{font-size:clamp(2.6rem,5.2vw,4.5rem)}
+@media (prefers-reduced-motion:reduce){.hero-slide,.hero-slide.is-on{transition:none}.hero-slide.is-on.from-next,.hero-slide.is-on.from-prev,.hero-slide.is-leaving{animation:none}}
+/* section 2 no longer has a control underneath: keep a comfortable bottom gap */
+.hm-sec-2 .hm-body{padding-bottom:72px}
+@media (max-width:860px){
+  .hero-slides{touch-action:pan-y}
+  .hm-sec-2 .hm-body{padding-bottom:44px}
+}
+@media (max-width:600px){
+  .hm-sec-2 .hm-body{padding-bottom:40px}
 }

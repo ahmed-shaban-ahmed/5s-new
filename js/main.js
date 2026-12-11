@@ -57,31 +57,61 @@
     go(0); start();
     return { go: go, next: function () { go(i + 1); }, prev: function () { go(i - 1); } };
   }
-  /* home: three stacked sections. Small controls: under sections 1/2 they jump to a section; under section 3 they switch the solution tabs */
+  /* home: hero is a 3-slide carousel (arrows, dots, swipe, keyboard, autoplay ~6s, looping). The control under «حلولنا» switches the solution tabs. */
   var hs = $('.home-stack');
   if (hs) {
-    var hmSecs = $$('.hm-sec', hs);
-    var goSec = function (n) {
-      n = Math.max(0, Math.min(hmSecs.length - 1, n));
-      hmSecs[n].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    };
-    $$('.hm-ctrl-sec', hs).forEach(function (c) {
-      var cur = parseInt(c.closest('.hm-sec').getAttribute('data-sec'), 10);
-      $('.hm-prev', c).addEventListener('click', function () { goSec(cur - 1); });
-      $('.hm-next', c).addEventListener('click', function () { goSec(cur + 1); });
-      $$('.hm-dot', c).forEach(function (d, k) { d.addEventListener('click', function () { goSec(k); }); });
-    });
-    var syncSec = function () {
-      var y = window.scrollY + window.innerHeight * 0.4, idx = 0;
-      hmSecs.forEach(function (s, k) { if (s.offsetTop <= y) idx = k; });
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) idx = hmSecs.length - 1;
-      $$('.hm-ctrl-sec', hs).forEach(function (c) {
-        $$('.hm-dot', c).forEach(function (d, k) { d.classList.toggle('is-on', k === idx); d.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
-        $('.hm-prev', c).disabled = idx === 0; $('.hm-next', c).disabled = idx === hmSecs.length - 1;
+    var hRoot = $('.hero-slides', hs), hCtrl = $('.hm-ctrl-hero', hs);
+    if (hRoot && hCtrl) {
+      var hSlides = $$('.hero-slide', hRoot), hDots = $$('.hm-dot', hCtrl), hN = hSlides.length, hi = 0, hTimer = null, hPaused = false;
+      var hSetFocusable = function (sl, on) {
+        $$('a,button,video[controls]', sl).forEach(function (f) { if (on) f.removeAttribute('tabindex'); else f.setAttribute('tabindex', '-1'); });
+      };
+      var hGo = function (n, dir) {
+        n = (n + hN) % hN;
+        if (n === hi) return;
+        if (!dir) { var d = (n - hi + hN) % hN; dir = d <= hN / 2 ? 1 : -1; }
+        var out = hSlides[hi], inn = hSlides[n];
+        hSlides.forEach(function (sl) { sl.classList.remove('is-leaving', 'from-next', 'from-prev'); });
+        out.classList.remove('is-on'); out.classList.add('is-leaving'); out.setAttribute('aria-hidden', 'true'); hSetFocusable(out, false);
+        var ov = out.querySelector('video'); if (ov) ov.pause();
+        inn.classList.add(dir > 0 ? 'from-next' : 'from-prev');
+        void inn.offsetWidth;
+        inn.classList.add('is-on'); inn.removeAttribute('aria-hidden'); hSetFocusable(inn, true);
+        hi = n;
+        hDots.forEach(function (dd, k) { dd.classList.toggle('is-on', k === n); dd.setAttribute('aria-current', k === n ? 'true' : 'false'); });
+      };
+      var hStop = function () { if (hTimer) clearInterval(hTimer); hTimer = null; };
+      var hStart = function () { hStop(); if (!reduce && !hPaused && !document.hidden) hTimer = setInterval(function () { hGo(hi + 1, 1); }, 6000); };
+      var hUser = function (fn) { return function () { fn(); hPaused = true; hStop(); }; };
+      $('.hm-prev', hCtrl).addEventListener('click', hUser(function () { hGo(hi - 1, -1); }));
+      $('.hm-next', hCtrl).addEventListener('click', hUser(function () { hGo(hi + 1, 1); }));
+      hDots.forEach(function (dd, k) { dd.addEventListener('click', hUser(function () { hGo(k); })); });
+      hSlides.forEach(function (sl, k) { hSetFocusable(sl, k === 0); if (k !== 0) sl.setAttribute('aria-hidden', 'true'); });
+      /* pause autoplay while hovering, while focus is inside, or while the company video is playing */
+      var sec1 = hRoot.closest('.hm-sec');
+      [hRoot, hCtrl].forEach(function (el) {
+        el.addEventListener('mouseenter', hStop); el.addEventListener('mouseleave', hStart);
+        el.addEventListener('focusin', hStop); el.addEventListener('focusout', function () { setTimeout(function () { if (!sec1.contains(document.activeElement)) hStart(); }, 0); });
       });
-    };
-    window.addEventListener('scroll', function () { window.requestAnimationFrame(syncSec); }, { passive: true });
-    syncSec();
+      hRoot.addEventListener('click', function (e) { if (e.target.closest('.vid-play')) { hPaused = true; hStop(); } });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) hStop(); else hStart(); });
+      /* keyboard: in RTL ArrowLeft = next, ArrowRight = previous */
+      sec1.addEventListener('keydown', function (e) {
+        if (e.target.closest('video')) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); hGo(hi + 1, 1); hPaused = true; hStop(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); hGo(hi - 1, -1); hPaused = true; hStop(); }
+      });
+      /* touch swipe: in RTL swiping the finger to the right brings the next slide */
+      var sx = null, sy = null;
+      hRoot.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; hStop(); }, { passive: true });
+      hRoot.addEventListener('touchend', function (e) {
+        if (sx === null) { hStart(); return; }
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { hGo(dx > 0 ? hi + 1 : hi - 1, dx > 0 ? 1 : -1); hPaused = true; hStop(); }
+        else hStart();
+      }, { passive: true });
+      hStart();
+    }
     /* company video card */
     $$('.vid-card', hs).forEach(function (c) {
       var b = $('.vid-play', c);
