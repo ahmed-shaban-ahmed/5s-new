@@ -102,7 +102,9 @@
           var pn = document.getElementById(t.getAttribute('aria-controls')); if (pn) pn.hidden = !on;
         });
         $$('.hm-ctrl-sol .hm-dot', hs).forEach(function (d, k) { d.classList.toggle('is-on', k === n); d.setAttribute('aria-current', k === n ? 'true' : 'false'); });
-        if (focus) solTabs[n].focus();
+        /* keep the active tab visible inside the horizontal tab strip (mobile) without moving the page */
+        if (tl.scrollWidth > tl.clientWidth + 2) { var at = solTabs[n]; tl.scrollTo({ left: tl.scrollLeft + (at.getBoundingClientRect().left + at.offsetWidth / 2) - (tl.getBoundingClientRect().left + tl.clientWidth / 2), behavior: reduce ? 'auto' : 'smooth' }); }
+        if (focus) solTabs[n].focus({ preventScroll: true });
       };
       var solCtrl = $('.hm-ctrl-sol', hs);
       if (solCtrl) {
@@ -115,7 +117,7 @@
         t.addEventListener('click', function () { pickTab(k); });
         t.addEventListener('keydown', function (e) {
           var n = null;
-          if (e.key === 'ArrowDown') n = (k + 1) % solTabs.length; else if (e.key === 'ArrowUp') n = (k - 1 + solTabs.length) % solTabs.length;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') n = (k + 1) % solTabs.length; else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') n = (k - 1 + solTabs.length) % solTabs.length;
           else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = solTabs.length - 1;
           if (n !== null) { e.preventDefault(); pickTab(n, true); }
         });

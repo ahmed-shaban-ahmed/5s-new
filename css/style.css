@@ -1048,3 +1048,51 @@ dialog::backdrop{background:rgba(30,24,6,.72)}
   .vid-play{width:68px;height:68px}
   .pc-track li{flex-basis:calc((100% - 18px)/2);height:96px}
 }
+
+/* ---------- HOME: mobile / tablet polish ---------- */
+.hm-dot,.pc-dot{position:relative}
+.hm-dot::after{content:"";position:absolute;inset:-12px -4px}
+@media (max-width:860px){
+  /* arrows/dots jump to a section: keep its heading clear of the sticky header (73px) */
+  .hm-sec{scroll-margin-top:49px}
+  .hm-hero .hm-media,.hm-philo .hm-media{max-width:560px;width:100%;margin-inline:auto}
+  /* solution tabs: swipeable strip with snap + edge fade so it is clear there are more */
+  .sol-tablist{scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin-inline:-4px;padding:2px 4px 8px;mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+  .sol-tab{scroll-snap-align:center;min-width:164px;padding:10px 16px}
+  .sol-tab small{font-size:.8rem}
+  .hm-dot{width:9px;height:9px}.hm-dot.is-on{width:30px}
+}
+@media (min-width:601px) and (max-width:860px){
+  /* tablet: keep bar + text side by side instead of a tall single column */
+  .val{flex-direction:row;gap:10px;margin-inline-start:0}
+  .val-bar{width:230px;max-width:none}
+  .hm-sol .sol-panel{padding:34px 36px}
+}
+@media (max-width:600px){
+  .hm-sec .hm-body,.hm-sec-1 .hm-body{padding:36px 0 14px}
+  .hm-h1{font-size:2.3rem;line-height:1.25}
+  .hm-h2{font-size:1.6rem}
+  .hm-lead{font-size:1.02rem}
+  .hm-pdf{width:100%;justify-content:center;padding-inline:20px}
+  /* video label on the right, away from the WhatsApp button (bottom-left) */
+  .vid-label{inset-inline-end:auto;inset-inline-start:12px;bottom:10px;font-size:.78rem;padding:3px 12px}
+  .vid-card,.photo-card{border-width:5px;border-radius:20px}
+  .vals-title{font-size:1.2rem;margin-bottom:16px}
+  .val-bar{max-width:none;min-height:54px;padding-block:11px}
+  .val p{padding:12px 16px;font-size:.92rem}
+  .sol-panel{padding:24px 20px}
+  .sol-name{font-size:2.3rem}
+  .sol-tl{font-size:1.1rem}
+  .sol-mark{width:96px}
+  .sol-panel .btns{flex-direction:column;align-self:stretch}
+  .sol-panel .btns .btn{width:100%;justify-content:center}
+  .hm-ctrl{padding:24px 0 22px}
+  .hm-partners{padding:40px 0 56px}
+  .pc-track{gap:12px}
+  .pc-track li{flex-basis:calc((100% - 12px)/2);height:92px}
+  .pc-viewport{margin-inline:-4px}
+}
+@media (max-width:360px){
+  .hm-h1{font-size:2.05rem}
+  .sol-tab{min-width:150px}
+}
