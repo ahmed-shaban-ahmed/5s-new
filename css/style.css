@@ -1096,3 +1096,10 @@ dialog::backdrop{background:rgba(30,24,6,.72)}
   .hm-h1{font-size:2.05rem}
   .sol-tab{min-width:150px}
 }
+
+/* ---------- HOME: phones — hide the section-jump controls (arrows + dots) under sections 1 and 2; the tab controls under «حلولنا» stay ---------- */
+@media (max-width:767px){
+  .hm-ctrl-sec{display:none}
+  .hm-sec-1 .hm-body{padding-bottom:28px}
+  .hm-sec-2 .hm-body{padding-bottom:32px}
+}
