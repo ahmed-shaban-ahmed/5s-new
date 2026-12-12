@@ -695,13 +695,9 @@ dialog::backdrop{background:rgba(30,24,6,.72)}
 .lb-cap{color:#fff;text-align:center;margin:12px 0 0;font-weight:500}
 
 /* footer */
-.site-footer{position:relative;background:linear-gradient(180deg,#FAF1D4 0%, #FAF2D8 10%, #FBF3DD 20%, #FCF5E2 30%, #FCF6E6 40%, #FCF7EA 50%, #FEF8ED 60%, #FEF9F0 70%, #FEFAF3 80%, #FEFBF5 90%, #FEFBF5 100%);border-top:1px solid var(--line-2);padding-top:64px;overflow:hidden;font-size:.9rem}
-/* footer waves: the client's own contour-line artwork, extracted from the approved footer design (lines only, with the design's soft white fade baked in), over the design's cream gradient.
-   Desktop: stretched over the whole footer exactly like the design. Tablet/phone: the same artwork at its natural proportions, repeated as layered dune strips. */
-.ft-waves{position:absolute;inset:0;background:url(../assets/footer-waves.webp) center/100% 100% no-repeat;pointer-events:none}
-@media (max-width:1023px){
-  .ft-waves{background-image:url(../assets/footer-waves.webp),url(../assets/footer-waves.webp),url(../assets/footer-waves.webp),url(../assets/footer-waves.webp);background-size:max(100%,720px) auto;background-position:30% 100%,70% 66%,35% 33%,65% 0;background-repeat:no-repeat}
-}
+/* footer background: the footer background exactly as rendered in the client's «الرئيسية.pdf» (cream fill + the embedded wave image with the PDF's own soft masks, text/logo removed), placed at full width and anchored to the bottom at its natural proportions on every screen size. */
+.site-footer{position:relative;background:#FAEFD4 url(../assets/footer-bg-pdf.webp) center bottom/100% auto no-repeat;border-top:1px solid var(--line-2);padding-top:64px;overflow:hidden;font-size:.9rem}
+.ft-waves{display:none}
 .ft-grid{position:relative;display:grid;grid-template-columns:1.5fr .9fr .8fr 1fr 1.5fr;gap:32px;padding-bottom:44px}
 .ft-logo img{height:76px;width:auto;margin-bottom:14px}
 .ft-brand p{color:var(--olive-2);font-weight:500}
