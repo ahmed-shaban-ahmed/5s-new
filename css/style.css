@@ -128,8 +128,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .soc .icon{width:17px;height:17px}
 
 /* heroes */
-.dunes{position:absolute;inset:auto 0 0 0;height:70%;background:url(../assets/footer-dunes.svg) center bottom/cover no-repeat;opacity:.55;pointer-events:none}
-.page-hero{position:relative;background:linear-gradient(180deg,var(--sand) 0%,var(--cream-2) 100%);padding:28px 0 72px;overflow:hidden}
+/* inner page heroes: background exactly as rendered in the client design (about.pdf hero: cream gradient + embedded wave image with the PDF's own masks, content removed), full width, bottom-anchored, natural proportions */
+.dunes{position:absolute;inset:0;background:url(../assets/waves-hero.webp) center bottom/100% auto no-repeat;pointer-events:none}
+.page-hero{position:relative;background:#F9E8C0;padding:28px 0 72px;overflow:hidden}
 .page-hero .container{position:relative}
 .ph-in{position:relative;display:grid;gap:40px;align-items:center}
 .ph-in.has-side{grid-template-columns:1.25fr .9fr}
@@ -941,7 +942,14 @@ dialog::backdrop{background:rgba(30,24,6,.72)}
 .hm-sec{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFBEE 0,#FEF6DB 100%)}
 .hm-sec-3{border-bottom:1px solid var(--line)}
 .hm-body{position:relative}
-.hm-waves{position:absolute;inset:auto 0 0 0;height:330px;background:url(../assets/waves.svg) center bottom/100% 100% no-repeat;opacity:.9;pointer-events:none}
+/* home sections 1-3: each section background exactly as rendered in the client's «الرئيسية.pdf» (section fill + embedded wave image with the PDF's own masks, content removed), full width, bottom-anchored, natural proportions */
+.hm-waves{position:absolute;inset:0;background-position:center bottom;background-size:100% auto;background-repeat:no-repeat;pointer-events:none}
+.hm-sec-1{background-color:#FDF6E3}
+.hm-sec-1 .hm-waves{background-image:url(../assets/waves-home-1.webp)}
+.hm-sec-2{background:#fff}
+.hm-sec-2 .hm-waves{background-image:url(../assets/waves-home-2.webp)}
+.hm-sec-3{background-color:#FDF6E3}
+.hm-sec-3 .hm-waves{background-image:url(../assets/waves-home-3.webp)}
 .hm-sec .hm-body{padding:84px 0 34px}
 .hm-sec-1 .hm-body{padding-top:92px}
 @keyframes hm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
